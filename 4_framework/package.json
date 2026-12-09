@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "express": "^5.3.0",
+    "rent-a-car": "file:../rent-a-car/packs/rent-a-car-1.0.0.tgz"
+  },
+  "type": "module",
+  "main": "server.ts",
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "rent-a-car": "npm install ../rent-a-car/packs/rent-a-car-1.0.0.tgz"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
