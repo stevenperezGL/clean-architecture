@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { RentACarError } from "../../../shared/exceptions/exceptions.ts";
 
 export class CarPlate {
   constructor(private readonly value: string) {
@@ -8,7 +9,7 @@ export class CarPlate {
       );
 
     if (!carPlateResult.success) {
-      throw new Error("Invalid car plate");
+      throw RentACarError.fromZodError("Car", "Plate", carPlateResult?.error);
     }
   }
 

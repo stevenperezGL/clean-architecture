@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { RentACarError } from "../../../shared/exceptions/exceptions.ts";
 
 export class CustomerAge {
   constructor(private readonly value: number) {
@@ -6,7 +7,7 @@ export class CustomerAge {
       value,
     );
     if (!customerAgeResult.success) {
-      throw new Error("Invalid Customer Age");
+      throw RentACarError.fromZodError("Customer", "Age", customerAgeResult?.error);
     }
   }
 
